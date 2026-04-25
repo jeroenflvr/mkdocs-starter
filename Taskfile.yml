@@ -1,20 +1,17 @@
 version: "3"
 
 vars:
-  VENV_PYTHON: .venv/bin/python
   MKDOCS: uv run mkdocs
 
 tasks:
   default:
-    desc: List all available tasks
+    desc: list tasks
     cmds:
       - task --list
     silent: true
 
-  # ── Environment ────────────────────────────────────────────────────────────
-
   install:
-    desc: Install / sync Python dependencies via uv
+    desc: sync deps
     cmds:
       - uv sync
     sources:
@@ -23,65 +20,55 @@ tasks:
       - uv.lock
 
   update:
-    desc: Update all dependencies to their latest allowed versions
+    desc: bump all deps to latest and re-sync
     cmds:
       - uv lock --upgrade
       - uv sync
 
-  # ── Development ────────────────────────────────────────────────────────────
-
   serve:
-    desc: Start the live-reloading dev server (http://127.0.0.1:8000)
+    desc: dev server at http://127.0.0.1:8000
     deps: [install]
     cmds:
       - "{{.MKDOCS}} serve"
 
   serve:dirty:
-    desc: Start the dev server in dirty mode (faster rebuilds, skips unchanged pages)
+    desc: same but skip unchanged pages (faster on big sites)
     deps: [install]
     cmds:
       - "{{.MKDOCS}} serve --dirty"
 
-  # ── Build ──────────────────────────────────────────────────────────────────
-
   build:
-    desc: Build the documentation site into site/
+    desc: production build -> site/
     deps: [install]
     cmds:
       - "{{.MKDOCS}} build --clean"
 
   build:strict:
-    desc: Build with strict mode (warnings become errors)
+    desc: build with warnings as errors (good for CI)
     deps: [install]
     cmds:
       - "{{.MKDOCS}} build --clean --strict"
 
-  # ── Validation ─────────────────────────────────────────────────────────────
-
   lint:
-    desc: Validate mkdocs.yml and check for broken links (strict build)
+    desc: validate config and links
     deps: [install]
     cmds:
       - task: build:strict
 
-  # ── Deployment ─────────────────────────────────────────────────────────────
-
   deploy:
-    desc: Deploy documentation to GitHub Pages (gh-deploy)
+    desc: push to gh-pages
     deps: [install]
     cmds:
       - "{{.MKDOCS}} gh-deploy --force"
 
-  # ── Housekeeping ───────────────────────────────────────────────────────────
-
   clean:
-    desc: Remove the generated site/ directory
+    desc: remove site/
     cmds:
       - rm -rf site/
     silent: true
 
   clean:all:
-    desc: Remove site/ and the .venv virtual environment
+    desc: remove site/ and .venv
     cmds:
       - rm -rf site/ .venv/
     silent: true
