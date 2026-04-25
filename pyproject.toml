@@ -5,7 +5,7 @@ description = "Material MkDocs starter project"
 requires-python = ">=3.11"
 dependencies = [
     "mkdocs-material>=9.5",
-    "mkdocs>=1.6",
+    "mkdocs>=1.6,<2.0",
     "mkdocs-minify-plugin>=0.8",
     "mkdocs-git-revision-date-localized-plugin>=1.2",
 ]
