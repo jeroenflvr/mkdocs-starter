@@ -17,12 +17,12 @@
             uv
             python313
             git
+            go-task
           ];
 
           shellHook = ''
             echo "MkDocs Material dev shell"
-            echo "Run 'uv sync' to install dependencies"
-            echo "Run 'uv run mkdocs serve' to start the dev server"
+            echo "Run 'task' to see available tasks"
           '';
         };
       });
