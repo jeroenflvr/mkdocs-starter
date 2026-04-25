@@ -20,6 +20,8 @@
             go-task
           ];
 
+          env.NO_MKDOCS_2_WARNING = "1";
+
           shellHook = ''
             echo "MkDocs Material dev shell"
             echo "Run 'task' to see available tasks"

@@ -3,6 +3,9 @@ version: "3"
 vars:
   MKDOCS: uv run mkdocs
 
+env:
+  NO_MKDOCS_2_WARNING: "1"
+
 tasks:
   default:
     desc: list tasks
