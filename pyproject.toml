@@ -10,5 +10,5 @@ dependencies = [
     "mkdocs-git-revision-date-localized-plugin>=1.2",
 ]
 
-[tool.uv]
-dev-dependencies = []
+[dependency-groups]
+dev = []
